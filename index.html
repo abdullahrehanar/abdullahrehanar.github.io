@@ -9,7 +9,7 @@
 <meta property="og:description" content="Mobile games and apps built with Flutter and Firebase. See the projects and get in touch.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="profile.jpg">
-<meta name="theme-color" content="#F1F2F0">
+<meta name="theme-color" content="#1D6FD8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D6FD8'/%3E%3Cpath d='M20 46V18h13a9 9 0 0 1 0 18H20' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +24,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
 body{background:var(--marble);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.65}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
@@ -31,6 +32,10 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;line-height:1.08}
 
 /* header */
+header.top,.hero{background:var(--blue);color:#fff}
+header.top .mark,header.top nav a{color:#fff}
+header.top nav a{opacity:.9}header.top nav a:hover{color:#FFD166;opacity:1}
+.hero :focus-visible,header.top :focus-visible{outline-color:#FFD166}
 header.top{padding:1.25rem 0}
 header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .mark{white-space:nowrap;font-family:var(--head);font-weight:800;text-decoration:none;font-size:1.15rem}
@@ -41,29 +46,34 @@ nav a:hover{color:var(--blue)}
 /* hero */
 .hero{padding:clamp(2rem,6vw,4.5rem) 0 clamp(3rem,7vw,5.5rem)}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
-.hero h1{font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);max-width:12ch}
-.hero p.lead{margin-top:1.4rem;max-width:34rem;color:var(--slate);font-size:1.2rem}
+.hi{font-family:var(--head);font-weight:500;font-size:1.25rem;color:#FFD166;margin-bottom:.6rem}
+.hero h1{font-weight:800;font-size:clamp(2.8rem,7vw,5.2rem);max-width:10ch}
+.role{font-family:var(--head);font-weight:800;font-size:clamp(1.3rem,2.6vw,1.8rem);margin-top:1rem;letter-spacing:-.01em}
+.role span{background:#FFD166;color:var(--ink);padding:.05em .4em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p.lead{margin-top:1.4rem;max-width:34rem;color:#EAF1FD;font-size:1.2rem}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
 .btn{font-family:var(--head);font-weight:800;font-size:1rem;text-decoration:none;padding:.85rem 1.3rem;border-radius:6px;border:2px solid var(--ink);display:inline-block}
-.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.main:hover{background:#155bb5;border-color:#155bb5}
-.btn.alt:hover{background:var(--ink);color:var(--marble)}
-.where{margin-top:1.6rem;color:var(--slate);font-size:1rem}
+.btn{border-color:#fff;color:#fff}
+.btn.main{background:#FFD166;border-color:#FFD166;color:var(--ink)}
+.btn.main:hover{background:#fff;border-color:#fff}
+.btn.alt:hover{background:#fff;color:var(--blue)}
+.where{margin-top:1.6rem;color:#EAF1FD;font-size:1rem}
 
 /* puzzle portrait */
 .pz{justify-self:end;width:min(100%,400px)}
-.board{position:relative;aspect-ratio:1;background:var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(17,26,43,.55)}
+.board{position:relative;aspect-ratio:1;background:var(--ink);border-radius:10px;overflow:hidden;border:5px solid #FFD166;box-shadow:12px 12px 0 var(--ink)}
 .tile{position:absolute;width:33.3333%;height:33.3333%;padding:0;border:0;cursor:pointer;background-image:url(profile.jpg);background-size:300% 300%;transition:transform .18s ease;outline-offset:-4px}
 .board.solved .tile{cursor:default}
 .board:not(.solved) .tile{box-shadow:inset 0 0 0 2px var(--marble)}
-.pz-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.9rem;font-size:.98rem;color:var(--slate)}
-.pz-bar button{font-family:var(--head);font-weight:800;font-size:.95rem;background:none;border:2px solid var(--ink);color:var(--ink);padding:.45rem .9rem;border-radius:6px;cursor:pointer}
-.pz-bar button:hover{background:var(--ink);color:var(--marble)}
+.pz-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.4rem;font-size:.98rem;color:#fff}
+.pz-bar button{font-family:var(--head);font-weight:800;font-size:.95rem;background:none;border:2px solid #fff;color:#fff;padding:.45rem .9rem;border-radius:6px;cursor:pointer}
+.pz-bar button:hover{background:#fff;color:var(--blue)}
 
 /* sections */
 section{padding:clamp(3rem,7vw,5.5rem) 0}
 section h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:2.2rem}
-#projects{border-top:1px solid var(--line)}
+#projects h2{display:inline-block;border-bottom:6px solid #FFD166}
+
 .proj{display:grid;grid-template-columns:72px 1fr auto;gap:1.5rem;align-items:start;padding:1.8rem 0;border-top:1px solid var(--line)}
 .proj:first-of-type{border-top:0;padding-top:0}
 .ico{width:72px;height:72px;border-radius:14px;display:grid;place-items:center}
@@ -79,10 +89,10 @@ section h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:2.2r
 #about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem)}
 #about p{max-width:60ch}
 #about p+p{margin-top:1rem}
-.skills{list-style:none;border-top:1px solid var(--line)}
-.skills li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.skills{list-style:none;border-top:2px solid var(--blue)}
+.skills li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid #B9CDEB}
 .skills b{font-family:var(--head);font-weight:800}
-.skills span{color:var(--slate);text-align:right}
+.skills span{color:#33415C;text-align:right}
 
 /* contact */
 #contact{background:var(--ink);color:#E9EDF3}
@@ -90,12 +100,16 @@ section h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:2.2r
 #contact p.sub{max-width:40rem;color:#B6C0D1}
 .contact-list{list-style:none;margin-top:2.2rem;border-top:1px solid #2A3650}
 .contact-list li{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid #2A3650;align-items:baseline}
-.contact-list .k{font-family:var(--head);color:#8D9BB3;font-weight:500}
+.contact-list .k{display:flex;align-items:center;gap:.6rem;font-family:var(--head);color:#8D9BB3;font-weight:500}
 .contact-list a{color:var(--sky);font-family:var(--head);font-weight:800;font-size:1.25rem;text-underline-offset:5px}
 .contact-list a:hover{color:#fff}
 footer{background:var(--ink);color:#8D9BB3;padding:1.5rem 0 2rem;font-size:.95rem;border-top:1px solid #2A3650}
 
 @media (max-width:820px){
+  header.top .wrap{flex-wrap:wrap}
+  nav{gap:1rem}
+  .board{box-shadow:7px 7px 0 var(--ink)}
+  .pz{padding-right:8px}
   .hero .wrap,#about .wrap{grid-template-columns:1fr}
   .pz{justify-self:start;width:min(100%,360px)}
   .proj{grid-template-columns:56px 1fr;gap:1rem}
@@ -125,8 +139,10 @@ footer{background:var(--ink);color:#8D9BB3;padding:1.5rem 0 2rem;font-size:.95re
 <section class="hero" style="padding-bottom:clamp(3rem,7vw,5.5rem)">
   <div class="wrap">
     <div>
-      <h1>I build mobile games and apps with Flutter.</h1>
-      <p class="lead">I'm a BS Artificial Intelligence student. I design, code and publish Android games and apps, with Firebase for sign-in and data, and AdMob for ads.</p>
+      <p class="hi">Assalam o Alaikum, I'm</p>
+      <h1>Abdullah Rehan</h1>
+      <p class="role"><span>Flutter game and app developer</span></p>
+      <p class="lead">I'm a BS Artificial Intelligence student. I build mobile games and apps with Flutter, with Firebase for sign-in and data, and AdMob for ads.</p>
       <div class="cta">
         <a class="btn main" href="https://github.com/abdullahrehanar/arrow-puzzle-game/releases/latest">Play Arrow Puzzle</a>
         <a class="btn alt" href="https://wa.me/923175917195">Message on WhatsApp</a>
@@ -156,24 +172,12 @@ footer{background:var(--ink);color:#8D9BB3;padding:1.5rem 0 2rem;font-size:.95re
       <div>
         <h3>Arrow Puzzle</h3>
         <div class="stack">Flutter, Firebase, AdMob</div>
-        <p>A puzzle game for Android. Players sign in with Google (one account per phone), get 10 energy a day, and earn coins to unlock skins. It has a wallet, withdrawals and invites.</p>
+        <p>A puzzle game for Android. Players sign in with Google (one account per phone), get 10 energy a day, and earn coins to unlock skins.</p>
       </div>
       <div class="links">
         <a href="https://github.com/abdullahrehanar/arrow-puzzle-game/releases/latest">Download the APK</a>
         <a href="https://github.com/abdullahrehanar/arrow-puzzle-game">Project page</a>
       </div>
-    </article>
-
-    <article class="proj">
-      <div class="ico" style="background:#F6EBD3">
-        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#B8892B" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="11"/><path d="M13 20h14M20 13v14"/></svg>
-      </div>
-      <div>
-        <h3>Screw Puzzle</h3>
-        <div class="stack">Flutter</div>
-        <p>A new game where you unscrew planks into a five-slot tray and match three of a colour. Levels are generated by code and tested to be solvable. Now in development.</p>
-      </div>
-      <div class="links"><span>Coming soon</span></div>
     </article>
 
     <article class="proj">
@@ -214,7 +218,7 @@ footer{background:var(--ink);color:#8D9BB3;padding:1.5rem 0 2rem;font-size:.95re
   </div>
 </section>
 
-<section id="about" style="border-top:1px solid var(--line)">
+<section id="about" style="background:#E3EEFC">
   <div class="wrap">
     <div>
       <h2>About</h2>
@@ -224,7 +228,6 @@ footer{background:var(--ink);color:#8D9BB3;padding:1.5rem 0 2rem;font-size:.95re
     <ul class="skills" aria-label="Skills">
       <li><b>Mobile</b><span>Flutter, Dart</span></li>
       <li><b>Backend</b><span>Firebase Auth, Firestore, Hosting</span></li>
-      <li><b>Money</b><span>AdMob ads</span></li>
       <li><b>Web</b><span>HTML, CSS, JavaScript</span></li>
       <li><b>AI</b><span>Python, NumPy, speech recognition</span></li>
       <li><b>Tools</b><span>Git, GitHub, VS Code</span></li>
@@ -237,11 +240,11 @@ footer{background:var(--ink);color:#8D9BB3;padding:1.5rem 0 2rem;font-size:.95re
     <h2>Let's talk about your app or game</h2>
     <p class="sub">Call or message me and I'll reply as soon as I can.</p>
     <ul class="contact-list">
-      <li><span class="k">Phone</span><a href="tel:+923175917195">0317 5917195</a></li>
-      <li><span class="k">WhatsApp</span><a href="https://wa.me/923175917195">Message me</a></li>
-      <li><span class="k">GitHub</span><a href="https://github.com/abdullahrehanar">github.com/abdullahrehanar</a></li>
-      <li id="li-row" hidden><span class="k">LinkedIn</span><a id="li-link" href="#">Open my profile</a></li>
-      <li><span class="k">Location</span><span>Rawalpindi, Pakistan</span></li>
+      <li><span class="k"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Phone</span><a href="tel:+923175917195">0317 5917195</a></li>
+      <li><span class="k"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><g transform="translate(6.6 6.4) scale(.45)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g></svg>WhatsApp</span><a href="https://wa.me/923175917195">Message me</a></li>
+      <li><span class="k"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</span><a href="https://github.com/abdullahrehanar">github.com/abdullahrehanar</a></li>
+      <li id="li-row" hidden><span class="k"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5AA2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</span><a id="li-link" href="#">Open my profile</a></li>
+      <li><span class="k"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF8A7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Location</span><span>Rawalpindi, Pakistan</span></li>
     </ul>
   </div>
 </section>
