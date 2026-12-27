@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Rehan – Flutter game and app developer, Rawalpindi</title>
+<meta name="description" content="Abdullah Rehan is an AI student and Flutter developer in Rawalpindi, Pakistan. He builds mobile games and apps with Flutter and Firebase.">
+<meta property="og:title" content="Abdullah Rehan – Flutter game and app developer">
+<meta property="og:description" content="Mobile games and apps built with Flutter and Firebase. See the projects and get in touch.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="profile.jpg">
+<meta name="theme-color" content="#F1F2F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D6FD8'/%3E%3Cpath d='M20 46V18h13a9 9 0 0 1 0 18H20' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marble:#F1F2F0; --ink:#111A2B; --blue:#1D6FD8; --slate:#4A5873; --brass:#B8892B;
+  --line:#D5D9DE; --sky:#8DB8FF;
+  --head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Source Serif 4',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--marble);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;line-height:1.08}
+
+/* header */
+header.top{padding:1.25rem 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.mark{white-space:nowrap;font-family:var(--head);font-weight:800;text-decoration:none;font-size:1.15rem}
+nav{display:flex;gap:1.5rem;font-family:var(--head);font-weight:500}
+nav a{text-decoration:none;color:var(--slate)}
+nav a:hover{color:var(--blue)}
+
+/* hero */
+.hero{padding:clamp(2rem,6vw,4.5rem) 0 clamp(3rem,7vw,5.5rem)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);max-width:12ch}
+.hero p.lead{margin-top:1.4rem;max-width:34rem;color:var(--slate);font-size:1.2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{font-family:var(--head);font-weight:800;font-size:1rem;text-decoration:none;padding:.85rem 1.3rem;border-radius:6px;border:2px solid var(--ink);display:inline-block}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.main:hover{background:#155bb5;border-color:#155bb5}
+.btn.alt:hover{background:var(--ink);color:var(--marble)}
+.where{margin-top:1.6rem;color:var(--slate);font-size:1rem}
+
+/* puzzle portrait */
+.pz{justify-self:end;width:min(100%,400px)}
+.board{position:relative;aspect-ratio:1;background:var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(17,26,43,.55)}
+.tile{position:absolute;width:33.3333%;height:33.3333%;padding:0;border:0;cursor:pointer;background-image:url(profile.jpg);background-size:300% 300%;transition:transform .18s ease;outline-offset:-4px}
+.board.solved .tile{cursor:default}
+.board:not(.solved) .tile{box-shadow:inset 0 0 0 2px var(--marble)}
+.pz-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.9rem;font-size:.98rem;color:var(--slate)}
+.pz-bar button{font-family:var(--head);font-weight:800;font-size:.95rem;background:none;border:2px solid var(--ink);color:var(--ink);padding:.45rem .9rem;border-radius:6px;cursor:pointer}
+.pz-bar button:hover{background:var(--ink);color:var(--marble)}
+
+/* sections */
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+section h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:2.2rem}
+#projects{border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:72px 1fr auto;gap:1.5rem;align-items:start;padding:1.8rem 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.ico{width:72px;height:72px;border-radius:14px;display:grid;place-items:center}
+.proj h3{font-size:1.5rem;font-weight:800}
+.proj .stack{font-family:var(--head);font-weight:500;color:var(--blue);font-size:.98rem;margin:.2rem 0 .55rem}
+.proj p{max-width:60ch;color:var(--slate)}
+.links{display:flex;flex-direction:column;gap:.5rem;align-items:flex-end;font-family:var(--head);font-weight:800;font-size:.98rem;white-space:nowrap}
+.links a{color:var(--blue);text-underline-offset:4px}
+.links a:hover{color:var(--ink)}
+.links span{color:var(--brass);font-weight:500}
+
+/* about */
+#about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem)}
+#about p{max-width:60ch}
+#about p+p{margin-top:1rem}
+.skills{list-style:none;border-top:1px solid var(--line)}
+.skills li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.skills b{font-family:var(--head);font-weight:800}
+.skills span{color:var(--slate);text-align:right}
+
+/* contact */
+#contact{background:var(--ink);color:#E9EDF3}
+#contact h2{color:#fff;margin-bottom:1rem}
+#contact p.sub{max-width:40rem;color:#B6C0D1}
+.contact-list{list-style:none;margin-top:2.2rem;border-top:1px solid #2A3650}
+.contact-list li{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid #2A3650;align-items:baseline}
+.contact-list .k{font-family:var(--head);color:#8D9BB3;font-weight:500}
+.contact-list a{color:var(--sky);font-family:var(--head);font-weight:800;font-size:1.25rem;text-underline-offset:5px}
+.contact-list a:hover{color:#fff}
+footer{background:var(--ink);color:#8D9BB3;padding:1.5rem 0 2rem;font-size:.95rem;border-top:1px solid #2A3650}
+
+@media (max-width:820px){
+  .hero .wrap,#about .wrap{grid-template-columns:1fr}
+  .pz{justify-self:start;width:min(100%,360px)}
+  .proj{grid-template-columns:56px 1fr;gap:1rem}
+  .ico{width:56px;height:56px;border-radius:12px}
+  .ico svg{width:30px;height:30px}
+  .links{grid-column:2;align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:.4rem 1.3rem}
+  .contact-list li{grid-template-columns:1fr;gap:.1rem}
+  .contact-list a{font-size:1.1rem;word-break:break-word}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Abdullah Rehan</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:clamp(3rem,7vw,5.5rem)">
+  <div class="wrap">
+    <div>
+      <h1>I build mobile games and apps with Flutter.</h1>
+      <p class="lead">I'm a BS Artificial Intelligence student. I design, code and publish Android games and apps, with Firebase for sign-in and data, and AdMob for ads.</p>
+      <div class="cta">
+        <a class="btn main" href="https://github.com/abdullahrehanar/arrow-puzzle-game/releases/latest">Play Arrow Puzzle</a>
+        <a class="btn alt" href="https://wa.me/923175917195">Message on WhatsApp</a>
+        <a class="btn alt" href="tel:+923175917195">Call 0317 5917195</a>
+      </div>
+      <p class="where">Based in Rawalpindi, Pakistan. Open to app and game projects.</p>
+    </div>
+
+    <div class="pz">
+      <div class="board solved" id="board" role="group" aria-label="Photo of Abdullah Rehan, cut into nine sliding tiles"></div>
+      <div class="pz-bar">
+        <span id="msg" aria-live="polite">That's me. Want to play with it?</span>
+        <button id="shuffle" type="button">Scramble</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="proj">
+      <div class="ico" style="background:#E3EEFC">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#1D6FD8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20h26M23 11l9 9-9 9"/></svg>
+      </div>
+      <div>
+        <h3>Arrow Puzzle</h3>
+        <div class="stack">Flutter, Firebase, AdMob</div>
+        <p>A puzzle game for Android. Players sign in with Google (one account per phone), get 10 energy a day, and earn coins to unlock skins. It has a wallet, withdrawals and invites.</p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/abdullahrehanar/arrow-puzzle-game/releases/latest">Download the APK</a>
+        <a href="https://github.com/abdullahrehanar/arrow-puzzle-game">Project page</a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="ico" style="background:#F6EBD3">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#B8892B" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="11"/><path d="M13 20h14M20 13v14"/></svg>
+      </div>
+      <div>
+        <h3>Screw Puzzle</h3>
+        <div class="stack">Flutter</div>
+        <p>A new game where you unscrew planks into a five-slot tray and match three of a colour. Levels are generated by code and tested to be solvable. Now in development.</p>
+      </div>
+      <div class="links"><span>Coming soon</span></div>
+    </article>
+
+    <article class="proj">
+      <div class="ico" style="background:#E5E8EE">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#111A2B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11h22v14H18l-7 6v-6H9z"/></svg>
+      </div>
+      <div>
+        <h3>Quiz Battle</h3>
+        <div class="stack">HTML, CSS, JavaScript, Firebase Hosting</div>
+        <p>A quiz game that runs in the browser. Open the link on any phone or computer and play, with nothing to install.</p>
+      </div>
+      <div class="links"><a href="https://quizbattle-5e954.web.app">Open Quiz Battle</a></div>
+    </article>
+
+    <article class="proj">
+      <div class="ico" style="background:#E3EEFC">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#1D6FD8" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M20 12c-3-3-8-4-12-3v20c4-1 9 0 12 3 3-3 8-4 12-3V9c-4-1-9 0-12 3zM20 12v20"/></svg>
+      </div>
+      <div>
+        <h3>Maktaba al-Hadith</h3>
+        <div class="stack">HTML, CSS, JavaScript, Firebase Firestore and Hosting</div>
+        <p>A hadith library website with an admin area for adding and editing content. Only the site owner's account can write to the database.</p>
+      </div>
+      <div class="links"><a href="https://maktaba-al-hadith.web.app">Open the website</a></div>
+    </article>
+
+    <article class="proj">
+      <div class="ico" style="background:#F6EBD3">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#B8892B" stroke-width="4" stroke-linecap="round" aria-hidden="true"><rect x="15" y="6" width="10" height="18" rx="5"/><path d="M9 20a11 11 0 0 0 22 0M20 31v4"/></svg>
+      </div>
+      <div>
+        <h3>Jarvis voice assistant</h3>
+        <div class="stack">Python, NumPy, speech recognition</div>
+        <p>My final year project. It wakes on its name, understands spoken commands with an intent model I trained myself, and opens apps, manages my projects and answers questions. Code is private.</p>
+      </div>
+      <div class="links"><span>Final year project</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="about" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div>
+      <h2>About</h2>
+      <p>I'm Abdullah Rehan, a BS Artificial Intelligence student from Rawalpindi. I learned to build real apps by shipping them: a puzzle game with sign-in, coins and ads, a quiz game, a content website and a voice assistant.</p>
+      <p>I like small, clear games that load fast and work on cheap phones. If you need a Flutter app or game, send me a message and tell me what you want to make.</p>
+    </div>
+    <ul class="skills" aria-label="Skills">
+      <li><b>Mobile</b><span>Flutter, Dart</span></li>
+      <li><b>Backend</b><span>Firebase Auth, Firestore, Hosting</span></li>
+      <li><b>Money</b><span>AdMob ads</span></li>
+      <li><b>Web</b><span>HTML, CSS, JavaScript</span></li>
+      <li><b>AI</b><span>Python, NumPy, speech recognition</span></li>
+      <li><b>Tools</b><span>Git, GitHub, VS Code</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Let's talk about your app or game</h2>
+    <p class="sub">Call or message me and I'll reply as soon as I can.</p>
+    <ul class="contact-list">
+      <li><span class="k">Phone</span><a href="tel:+923175917195">0317 5917195</a></li>
+      <li><span class="k">WhatsApp</span><a href="https://wa.me/923175917195">Message me</a></li>
+      <li><span class="k">GitHub</span><a href="https://github.com/abdullahrehanar">github.com/abdullahrehanar</a></li>
+      <li id="li-row" hidden><span class="k">LinkedIn</span><a id="li-link" href="#">Open my profile</a></li>
+      <li><span class="k">Location</span><span>Rawalpindi, Pakistan</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Abdullah Rehan</div></footer>
+
+<script>
+// Put your LinkedIn profile link between the quotes to show the LinkedIn row.
+const LINKEDIN = "https://www.linkedin.com/in/abdullah-rehan-14a765447";
+if (LINKEDIN) {
+  document.getElementById('li-link').href = LINKEDIN;
+  document.getElementById('li-row').hidden = false;
+}
+
+// Sliding photo puzzle (3x3). Position index p = row*3+col. Tile id t = its home position; id 8 is the empty slot.
+(function(){
+  const N = 3, board = document.getElementById('board'), msg = document.getElementById('msg'), btn = document.getElementById('shuffle');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pos = [0,1,2,3,4,5,6,7,8];       // pos[p] = tile id at position p
+  let solved = true;
+  const els = [];
+
+  for (let t = 0; t < 8; t++) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tile';
+    b.style.backgroundPosition = (t%N*50) + '% ' + (Math.floor(t/N)*50) + '%';
+    b.dataset.t = t;
+    b.addEventListener('click', () => tap(t));
+    board.appendChild(b); els[t] = b;
+  }
+  function place(){
+    for (let p = 0; p < 9; p++) {
+      const t = pos[p]; if (t === 8) continue;
+      els[t].style.transform = 'translate(' + (p%N*100) + '%,' + (Math.floor(p/N)*100) + '%)';
+      els[t].setAttribute('aria-label', 'Tile ' + (t+1) + (solved ? '' : ', row ' + (Math.floor(p/N)+1) + ' column ' + (p%N+1)));
+      els[t].tabIndex = solved ? -1 : 0;
+    }
+  }
+  const near = (a,b) => Math.abs(a%N-b%N) + Math.abs(Math.floor(a/N)-Math.floor(b/N)) === 1;
+  function move(p){
+    const e = pos.indexOf(8);
+    if (!near(p,e)) return false;
+    pos[e] = pos[p]; pos[p] = 8; return true;
+  }
+  function isSolved(){ return pos.every((t,p) => t === p); }
+  function tap(t){
+    if (solved) return;
+    if (move(pos.indexOf(t))) {
+      place();
+      if (isSolved()) win();
+      else { moves++; msg.textContent = moves + ' moves'; }
+    }
+  }
+  let moves = 0;
+  function win(){
+    solved = true; board.classList.add('solved');
+    msg.textContent = 'Solved in ' + moves + ' moves. Nice.';
+    btn.textContent = 'Scramble again';
+    els.forEach(e => e.tabIndex = -1);
+    // show the full picture with the missing corner tile
+    const miss = document.createElement('button');
+    miss.type='button'; miss.className='tile'; miss.tabIndex=-1; miss.setAttribute('aria-hidden','true');
+    miss.style.backgroundPosition = '100% 100%'; miss.style.transform='translate(200%,200%)'; miss.id='lasttile';
+    board.appendChild(miss);
+  }
+  function scramble(){
+    const old = document.getElementById('lasttile'); if (old) old.remove();
+    pos = [0,1,2,3,4,5,6,7,8];
+    let last = -1;
+    for (let i = 0; i < 120 || isSolved(); i++) {
+      const e = pos.indexOf(8);
+      const opts = [];
+      [e-1,e+1,e-N,e+N].forEach(p => { if (p>=0 && p<9 && near(p,e) && p !== last) opts.push(p); });
+      const p = opts[Math.floor(Math.random()*opts.length)];
+      last = e; move(p);
+    }
+    solved = false; moves = 0; board.classList.remove('solved');
+    msg.textContent = 'Slide the tiles to rebuild the photo.';
+    btn.textContent = 'Scramble';
+    place();
+  }
+  btn.addEventListener('click', scramble);
+  // initial: show full picture (8 tiles + missing corner drawn as last tile)
+  place();
+  win(); msg.textContent = "That's me. Want to play with it?"; btn.textContent = 'Scramble';
+  window.__puzzle = { get pos(){return pos.slice()}, get solved(){return solved}, tap, scramble };
+})();
+</script>
+</body>
+</html>
